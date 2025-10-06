@@ -1,23 +1,54 @@
 import Foundation
-import Capacitor
+import WebKit
 
-/**
- * Please read the Capacitor iOS Plugin Development Guide
- * here: https://capacitorjs.com/docs/plugins/ios
- */
-@objc(HiddenWebviewPlugin)
-public class HiddenWebviewPlugin: CAPPlugin, CAPBridgedPlugin {
-    public let identifier = "HiddenWebviewPlugin"
-    public let jsName = "HiddenWebview"
-    public let pluginMethods: [CAPPluginMethod] = [
-        CAPPluginMethod(name: "echo", returnType: CAPPluginReturnPromise)
-    ]
-    private let implementation = HiddenWebview()
+@objc public class HiddenWebview: NSObject, WKScriptMessageHandler {
+    var webView: WKWebView?
+    let handlerName = "hiddenBridge"
 
-    @objc func echo(_ call: CAPPluginCall) {
-        let value = call.getString("value") ?? ""
-        call.resolve([
-            "value": implementation.echo(value)
-        ])
+    @objc public func create(urlString: String, injectScript: String?, view: UIView?) {
+        guard let url = URL(string: urlString) else { return }
+
+        DispatchQueue.main.async {
+            let config = WKWebViewConfiguration()
+            let controller = WKUserContentController()
+            controller.add(self, name: self.handlerName)
+
+            if let script = injectScript, !script.isEmpty {
+                let userScript = WKUserScript(source: script,
+                                              injectionTime: .atDocumentStart,
+                                              forMainFrameOnly: false)
+                controller.addUserScript(userScript)
+            }
+
+            config.userContentController = controller
+
+            let wv = WKWebView(frame: CGRect(x: 0, y: -1, width: 1, height: 1),
+                               configuration: config)
+            wv.isOpaque = false
+            wv.alpha = 0.01
+
+            if let parent = view {
+                parent.addSubview(wv)
+            }
+
+            wv.load(URLRequest(url: url))
+            self.webView = wv
+        }
+    }
+
+
+    @objc public func evaluateJavascript(_ js: String, completion: ((Any?, Error?) -> Void)? = nil) {
+        webView?.evaluateJavaScript(js, completionHandler: completion)
+    }
+
+    @objc public func destroy() {
+        webView?.removeFromSuperview()
+        webView = nil
+    }
+
+    // Forward messages to the plugin via NotificationCenter or delegate
+    public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        NotificationCenter.default.post(name: Notification.Name("HiddenWebviewMessage"),
+                                        object: message.body)
     }
 }
