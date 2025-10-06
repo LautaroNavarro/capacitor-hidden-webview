@@ -1,0 +1,113 @@
+{
+  "api": {
+    "name": "HiddenWebviewPlugin",
+    "slug": "hiddenwebviewplugin",
+    "docs": "",
+    "tags": [],
+    "methods": [
+      {
+        "name": "create",
+        "signature": "(options: { url: string; injectScript?: string; }) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ url: string; injectScript?: string | undefined; }"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [],
+        "slug": "create"
+      },
+      {
+        "name": "evaluateJavascript",
+        "signature": "(options: { js: string; }) => Promise<{ result?: any; }>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ js: string; }"
+          }
+        ],
+        "returns": "Promise<{ result?: any; }>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [],
+        "slug": "evaluatejavascript"
+      },
+      {
+        "name": "postMessage",
+        "signature": "(options: { message: any; }) => Promise<void>",
+        "parameters": [
+          {
+            "name": "options",
+            "docs": "",
+            "type": "{ message: any; }"
+          }
+        ],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [],
+        "slug": "postmessage"
+      },
+      {
+        "name": "destroy",
+        "signature": "() => Promise<void>",
+        "parameters": [],
+        "returns": "Promise<void>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [],
+        "slug": "destroy"
+      },
+      {
+        "name": "addListener",
+        "signature": "(eventName: 'webviewMessage' | 'webviewLoaded' | 'webviewError', listenerFunc: (data: { data: any; }) => void) => Promise<PluginListenerHandle>",
+        "parameters": [
+          {
+            "name": "eventName",
+            "docs": "",
+            "type": "'webviewMessage' | 'webviewLoaded' | 'webviewError'"
+          },
+          {
+            "name": "listenerFunc",
+            "docs": "",
+            "type": "(data: { data: any; }) => void"
+          }
+        ],
+        "returns": "Promise<PluginListenerHandle>",
+        "tags": [],
+        "docs": "",
+        "complexTypes": [
+          "PluginListenerHandle"
+        ],
+        "slug": "addlistenerwebviewmessage--webviewloaded--webviewerror-"
+      }
+    ],
+    "properties": []
+  },
+  "interfaces": [
+    {
+      "name": "PluginListenerHandle",
+      "slug": "pluginlistenerhandle",
+      "docs": "",
+      "tags": [],
+      "methods": [],
+      "properties": [
+        {
+          "name": "remove",
+          "tags": [],
+          "docs": "",
+          "complexTypes": [],
+          "type": "() => Promise<void>"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "typeAliases": [],
+  "pluginConfigs": []
+}
