@@ -42,8 +42,10 @@ import WebKit
     }
 
     @objc public func destroy() {
-        webView?.removeFromSuperview()
-        webView = nil
+        DispatchQueue.main.async { [weak self] in
+            self?.webView?.removeFromSuperview()
+            self?.webView = nil
+        }
     }
 
     // Forward messages to the plugin via NotificationCenter or delegate

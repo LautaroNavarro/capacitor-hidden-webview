@@ -1,6 +1,6 @@
 {
   "name": "capacitor-hidden-webview",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Capacitor plugin to render hidden webview, inject JS code and add message listeners.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
